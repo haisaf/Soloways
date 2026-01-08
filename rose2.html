@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bouquet of Roses</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #222;
+    }
+
+    .bouquet {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-end;
+      width: 400px;
+    }
+
+    /* Rose container */
+    .rose {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      animation: pop 0.8s ease forwards;
+      transform: scale(0);
+    }
+
+    /* Petals */
+    .petal {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #ff4d6d, #b80033);
+      border-radius: 50%;
+    }
+
+    .petal:nth-child(1) { top: 0; left: 10px; }
+    .petal:nth-child(2) { top: 10px; left: -10px; }
+    .petal:nth-child(3) { top: 10px; left: 30px; }
+    .petal:nth-child(4) { top: 20px; left: 10px; }
+
+    /* Rose center */
+    .center {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at 30% 30%, #ff758c, #a80028);
+      border-radius: 50%;
+    }
+
+    /* Stem */
+    .stem {
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      width: 6px;
+      height: 60px;
+      background: green;
+      transform: translateX(-50%);
+    }
+
+    /* Pop animation */
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bouquet">
+    <div class="rose" style="animation-delay:0.2s;">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+
+    <div class="rose" style="animation-delay:0.5s;">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+
+    <div class="rose" style="animation-delay:0.5s;">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+  <div class="rose" style="animation-delay:0.8s;">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+  </div>
+</body>
+</html>

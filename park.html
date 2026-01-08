@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park Scene</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #8ed081 20%, #87ceeb 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Ground */
+  .ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30vh;
+    background: #4caf50;
+  }
+
+  /* Tree */
+  .tree {
+    position: absolute;
+    bottom: 30vh;
+    left: 10%;
+    width: 150px;
+    height: 250px;
+  }
+  .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 40%;
+    width: 40px;
+    height: 150px;
+    background: #8b5a2b;
+  }
+  .leaves {
+    position: absolute;
+    bottom: 120px;
+    left: 0;
+    width: 150px;
+    height: 150px;
+    background: #2e8b57;
+    border-radius: 50%;
+  }
+
+  /* Falling leaves */
+  .leaf {
+    position: absolute;
+    top: -50px;
+    width: 20px;
+    height: 20px;
+    background: orange;
+    border-radius: 50%;
+    animation: fall 8s linear infinite;
+  }
+  .leaf:nth-child(2) { left: 15%; animation-delay: 2s; background: yellow; }
+  .leaf:nth-child(3) { left: 30%; animation-delay: 4s; background: red; }
+  .leaf:nth-child(4) { left: 45%; animation-delay: 6s; background: orange; }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Birds */
+  .bird {
+    position: absolute;
+    top: 10%;
+    left: -50px;
+    width: 40px;
+    height: 20px;
+    background: transparent;
+    border-top: 2px solid black;
+    border-radius: 50%;
+    animation: fly 12s linear infinite;
+  }
+  .bird::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 40px;
+    height: 20px;
+    border-top: 2px solid black;
+    border-radius: 50%;
+  }
+  .bird:nth-child(2) { top: 20%; animation-delay: 4s; }
+  .bird:nth-child(3) { top: 30%; animation-delay: 8s; }
+
+  @keyframes fly {
+    0% { left: -50px; }
+    100% { left: 110%; }
+  }
+
+  /* Students (stick figures) */
+  .student {
+    position: absolute;
+    bottom: 30vh;
+    width: 20px;
+    height: 50px;
+    background: transparent;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .student .head {
+    width: 20px;
+    height: 20px;
+    background: peachpuff;
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+  .student .body {
+    width: 4px;
+    height: 30px;
+    background: black;
+    margin: 0 auto;
+  }
+
+  .student.play {
+    animation: jump 2s ease-in-out infinite;
+  }
+  @keyframes jump {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+</style>
+</head>
+<body>
+  <div class="ground"></div>
+
+  <!-- Tree -->
+  <div class="tree">
+    <div class="trunk"></div>
+    <div class="leaves"></div>
+  </div>
+
+  <!-- Falling leaves -->
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+
+  <!-- Birds -->
+  <div class="bird"></div>
+  <div class="bird"></div>
+  <div class="bird"></div>
+
+  <!-- Students -->
+  <div class="student play" style="left:40%"></div>
+  <div class="student" style="left:55%"></div>
+  <div class="student play" style="left:65%"></div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falling Leaf</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: blue; /* Sky */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .leaf {
+      position: absolute;
+      top: -50px; /* start above screen */
+      width: 50px;
+      height: 50px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/3/3a/Maple_leaf_icon.svg') no-repeat center/contain;
+      animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      25% {
+        transform: translateX(30px) translateY(25vh) rotate(45deg);
+      }
+      50% {
+        transform: translateX(-30px) translateY(50vh) rotate(90deg);
+      }
+      75% {
+        transform: translateX(40px) translateY(75vh) rotate(135deg);
+      }
+      100% {
+        transform: translateX(0) translateY(100vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="leaf"></div>
+</body>
+</html>

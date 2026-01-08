@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flying Bird</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #9ad3ff, #dff4ff);
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bird-wrap {
+      position: absolute;
+      left: -20%;
+      top: 40%;
+      width: 120px;
+      height: 80px;
+      animation: fly 12s linear infinite;
+    }
+
+    @keyframes fly {
+      0% { transform: translateX(-20vw) translateY(0) scale(0.9) rotate(-6deg); }
+      25% { transform: translateX(20vw) translateY(-15vh) scale(1.05) rotate(2deg); }
+      50% { transform: translateX(60vw) translateY(0) scale(1.1) rotate(6deg); }
+      75% { transform: translateX(100vw) translateY(15vh) scale(1.05) rotate(2deg); }
+      100% { transform: translateX(-20vw) translateY(0) scale(0.9) rotate(-6deg); }
+    }
+
+    .bird svg {
+      overflow: visible;
+    }
+
+    .bird .body { fill: white; }
+    .bird .wing { fill: #ffffff; }
+    .bird .eye { fill: #fff; }
+    .bird .pupil { fill: #000; }
+
+    .wing-left {
+      transform-origin: 46% 50%;
+      animation: flap 0.35s ease-in-out infinite;
+    }
+    .wing-right {
+      transform-origin: 54% 50%;
+      animation: flap 0.4s ease-in-out infinite;
+    }
+
+    @keyframes flap {
+      0% { transform: rotate(6deg); }
+      50% { transform: rotate(-40deg); }
+      100% { transform: rotate(6deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bird-wrap">
+    <div class="bird">
+      <svg width="200" height="140" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse class="body" cx="60" cy="70" rx="40" ry="25"/>
+
+        <!-- Left wing -->
+        <g class="wing-left" transform="translate(60,60)">
+          <path class="wing" d="M0 8 C18 -18 56 -6 64 6 C38 10 18 22 0 18 Z" />
+        </g>
+
+        <!-- Right wing -->
+        <g class="wing-right" transform="translate(60,80)">
+          <path class="wing" d="M0 8 C18 -18 56 -6 64 6 C38 10 18 22 0 18 Z" transform="scale(-1,1)" />
+        </g>
+
+        <!-- Head -->
+        <circle class="body" cx="110" cy="65" r="12" />
+        <circle class="eye" cx="115" cy="62" r="4" />
+        <circle class="pupil" cx="116" cy="62" r="2" />
+
+        <!-- Beak -->
+        <polygon points="122,65 132,60 132,70" fill="#ffb24a"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
